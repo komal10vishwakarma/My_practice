@@ -1,0 +1,77 @@
+Database setup
+Use the following table for both SQL questions.
+
+Table name: employees
+emp_id	emp_name	department	salary	city
+101	Amit	IT	45000	Indore
+102	Rahul	HR	28000	Pune
+103	Priya	IT	55000	Indore
+104	Neha	Finance	40000	Mumbai
+105	Rohit	Sales	25000	Indore
+106	Sneha	HR	35000	Delhi
+107	Karan	IT	60000	Pune
+108	Meena	Finance	50000	Indore
+
+Setup queries: These are only for creating the practice data, not the solutions.
+CREATE TABLE employees (
+    emp_id INT PRIMARY KEY,
+    emp_name VARCHAR(50),
+    department VARCHAR(30),
+    salary DECIMAL(10,2),
+    city VARCHAR(30)
+);
+
+
+INSERT INTO employees VALUES
+(101, 'Amit', 'IT', 45000, 'Indore'),
+(102, 'Rahul', 'HR', 28000, 'Pune'),
+(103, 'Priya', 'IT', 55000, 'Indore'),
+(104, 'Neha', 'Finance', 40000, 'Mumbai'),
+(105, 'Rohit', 'Sales', 25000, 'Indore'),
+(106, 'Sneha', 'HR', 35000, 'Delhi'),
+(107, 'Karan', 'IT', 60000, 'Pune'),
+(108, 'Meena', 'Finance', 50000, 'Indore');
+
+
+Q6. Filter employees using multiple conditions
+Display the employee name, department and salary of employees who live in Indore and earn more than ₹40,000. Sort the result by salary in descending order.
+
+Expected Output:
+emp_name	department	salary
+Priya	IT	55000
+Meena	Finance	50000
+Amit	IT	45000
+
+Hint: Combine two filtering conditions and sort the filtered records.
+
+mysql> select emp_name,department,salary from employees where (city='indore' and salary>40000) order by salary desc;
++----------+------------+----------+
+| emp_name | department | salary   |
++----------+------------+----------+
+| Priya    | IT         | 55000.00 |
+| Meena    | Finance    | 50000.00 |
+| Amit     | IT         | 45000.00 |
++----------+------------+----------+
+3 rows in set (0.01 sec)
+
+Q7. Find employees within a salary range
+Display the employee ID, name and salary of employees whose salary is between ₹30,000 and ₹50,000 (inclusive), excluding employees from the HR department.
+
+Sort the result by salary in ascending order.
+
+Expected Output:
+emp_id	emp_name	salary
+104	Neha	40000
+101	Amit	45000
+108	Meena	50000
+
+Hint: Combine a range condition with a department exclusion condition.
+
+mysql> select emp_id,emp_name,salary from employees where ((salary between 30000 and 50000) and department!='hr');
++--------+----------+----------+
+| emp_id | emp_name | salary   |
++--------+----------+----------+
+|    101 | Amit     | 45000.00 |
+|    104 | Neha     | 40000.00 |
+|    108 | Meena    | 50000.00 |
++--------+----------+----------+
