@@ -1,0 +1,102 @@
+
+
+Q3. Check palindrome (String)
+Check whether a word reads the same forward and backward. Ignore uppercase and lowercase differences.
+
+Input:
+Level
+
+
+Expected Output:
+Palindrome
+
+
+Hint: Convert the word into lowercase and compare it with its reverse.
+
+Q4. Remove vowels (String)
+Remove all vowels from a given string without changing the order of other characters.
+
+Input:
+Hello Python
+
+
+Expected Output:
+Hll Pythn
+
+
+Hint: Create a new string containing only non-vowel characters.
+
+Q5. Find common elements (Set)
+Find the unique common elements between two lists. Display the result as a sorted list.
+
+Input:
+A = [1, 2, 2, 3, 5]
+B = [2, 3, 3, 4, 6]
+
+
+
+Expected Output:
+[2, 3]
+
+
+
+Hint: Think about the set operation that returns elements present in both collections.
+
+Section B: MySQL
+Database setup
+Table name: day2_products
+product_id	product_name	category	price	stock
+1	Mouse	Electronics	500	15
+2	Keyboard	Electronics	1200	8
+3	Notebook	Stationery	80	40
+4	Pen	Stationery	20	0
+5	Headphones	Electronics	1500	5
+6	Bag	Accessories	900	12
+7	Bottle	Accessories	350	0
+8	Monitor	Electronics	8500	3
+
+Create table:
+CREATE TABLE IF NOT EXISTS day2_products (
+    product_id INT PRIMARY KEY,
+    product_name VARCHAR(50),
+    category VARCHAR(30),
+    price DECIMAL(10,2),
+    stock INT
+);
+
+
+Insert data:
+INSERT IGNORE INTO day2_products VALUES
+(1, 'Mouse', 'Electronics', 500, 15),
+(2, 'Keyboard', 'Electronics', 1200, 8),
+(3, 'Notebook', 'Stationery', 80, 40),
+(4, 'Pen', 'Stationery', 20, 0),
+(5, 'Headphones', 'Electronics', 1500, 5),
+(6, 'Bag', 'Accessories', 900, 12),
+(7, 'Bottle', 'Accessories', 350, 0),
+(8, 'Monitor', 'Electronics', 8500, 3);
+
+
+Q6. Find available affordable products
+Display the product name and price of products that satisfy these conditions:
+- Price is ₹1,000 or less.
+- Stock is greater than zero.
+- Sort by price in ascending order.
+Expected Output:
+product_name	price
+Notebook	80.00
+Mouse	500.00
+Bag	900.00
+ 
+Hint: Both filtering conditions must be true before sorting.
+
+Q7. Find the top three most expensive electronics
+Display the product name and price of the three most expensive products belonging to the Electronics category.
+
+Expected Output:
+product_name	price
+Monitor	8500.00
+Headphones	1500.00
+Keyboard	1200.00
+
+Hint: Filter by category, sort by price in descending order and restrict the number of records.
