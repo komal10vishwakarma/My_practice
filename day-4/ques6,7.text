@@ -1,0 +1,67 @@
+
+### Q6. Filter orders from multiple cities
+
+Display the customer name, city and amount of orders satisfying all these conditions:
+
+* Customer belongs to Indore or Bhopal.
+
+* Order status is Completed.
+
+* Amount is greater than ₹2,000.
+
+* Sort by amount in descending order.
+
+Expected Output:
+
+| customer | city   | amount  |
+| -------- | ------ | ------- |
+| Karan    | Indore | 5500.00 |
+| Priya    | Bhopal | 4200.00 |
+| Pooja    | Indore | 3500.00 |
+| Amit     | Indore | 2500.00 |
+
+Hint: Use a membership condition for cities and combine it with the remaining filtering conditions.
+mysql> select customer,city,amount from day4_orders where city in ('indore','bhopal') and status='completed' and amount>2000 order by amount desc;
++----------+--------+---------+
+| customer | city   | amount  |
++----------+--------+---------+
+| Karan    | Indore | 5500.00 |
+| Priya    | Bhopal | 4200.00 |
+| Pooja    | Indore | 3500.00 |
+| Amit     | Indore | 2500.00 |
++----------+--------+---------+
+4 rows in set (0.01 sec)
+
+### Q7. Find customers using pattern matching
+
+Display the customer name, payment method and amount of orders satisfying these conditions:
+
+* Customer name ends with the letter `a`.
+
+* Payment method is UPI or Card.
+
+* Order status is not Cancelled.
+
+* Sort by amount in ascending order.
+
+Expected Output:
+
+| customer | payment | amount  |
+| -------- | ------- | ------- |
+| Sneha    | UPI     | 1800.00 |
+| Meena    | UPI     | 2200.00 |
+| Pooja    | UPI     | 3500.00 |
+| Priya    | UPI     | 4200.00 |
+
+Hint: Use pattern matching with a wildcard and combine it with the payment and status conditions.
+
+
+mysql> select customer,payment,amount from day4_orders where customer like '%a' and payment in ('UPI','Card' ) and status!='cancelled' order by amount;
++----------+---------+---------+
+| customer | payment | amount  |
++----------+---------+---------+
+| Sneha    | UPI     | 1800.00 |
+| Meena    | UPI     | 2200.00 |
+| Pooja    | UPI     | 3500.00 |
+| Priya    | UPI     | 4200.00 |
++----------+---------+---------+

@@ -1,0 +1,262 @@
+
+
+### Section A: Python
+
+### Q1. Find the second-largest element (List)
+
+Write a program to find the second-largest distinct number in a list containing at least two distinct numbers.
+
+Input:
+
+```python
+[10, 45, 20, 45, 35, 15]
+```
+
+Expected Output:
+
+```text
+Second Largest: 35
+```
+
+Restriction: Do not use `sort()`, `sorted()` or `max()`.
+
+Hint: Maintain two variables to track the largest and second-largest distinct numbers.
+
+### Q2. Rotate a list by K positions (List)
+
+Write a program to rotate a non-empty list towards the right by `k` positions, where `k` is a non-negative integer.
+
+Input:
+
+```python
+nums = [10, 20, 30, 40, 50]
+k = 2
+```
+
+Expected Output:
+
+```python
+[40, 50, 10, 20, 30]
+```
+
+Additional test case:
+
+```python
+nums = [1, 2, 3, 4, 5]
+k = 7
+```
+
+Expected Output:
+
+```python
+[4, 5, 1, 2, 3]
+```
+
+Hint: Think about slicing and how to handle rotations greater than the length of the list.
+
+### Q3. Find the longest word (String)
+
+Write a program to find the longest word in a sentence and display its length. If multiple words have the same maximum length, display the first one.
+
+Input:
+
+```text
+Python programming is interesting
+```
+
+Expected Output:
+
+```text
+Longest Word: programming
+Length: 11
+```
+
+Hint: Separate the words and compare their lengths one by one.
+
+### Q4. Find the first non-repeating character (String)
+
+Write a program to find the first character that appears only once in a string.
+
+If no such character exists, display `Not Found`.
+
+Input:
+
+```text
+aabbcddee
+```
+
+Expected Output:
+
+```text
+c
+```
+
+Additional test case:
+
+```text
+aabbcc
+```
+
+Expected Output:
+
+```text
+Not Found
+```
+
+Hint: Find the frequency of each character and then check the characters in their original order.
+
+### Q5. Calculate student results (Functions)
+
+Create a function that accepts a list of five subject marks and returns the total marks, percentage and grade.
+
+Each subject carries 100 marks.
+
+Grading rules:
+
+| Percentage     | Grade |
+| -------------- | ----- |
+| 90 and above   | A     |
+| 75 to below 90 | B     |
+| 60 to below 75 | C     |
+| 40 to below 60 | D     |
+| Below 40       | Fail  |
+
+Input:
+
+```python
+marks = [85, 76, 92, 68, 79]
+```
+
+Expected Output:
+
+```text
+Total Marks: 400
+Percentage: 80.0%
+Grade: B
+```
+
+Hint: Calculate the total and percentage inside the function, then use conditional statements to determine the grade.
+
+Restriction: Use `return` to return the results instead of printing inside the function.
+
+### Section B: MySQL
+
+### Database setup
+
+Table name: `day4_orders`
+
+| order_id | customer | city   | amount | payment | status    |
+| -------- | -------- | ------ | ------ | ------- | --------- |
+| 101      | Amit     | Indore | 2500   | UPI     | Completed |
+| 102      | Rahul    | Pune   | 1500   | Cash    | Pending   |
+| 103      | Priya    | Bhopal | 4200   | UPI     | Completed |
+| 104      | Neha     | Indore | 800    | Card    | Cancelled |
+| 105      | Rohit    | Mumbai | 3200   | Cash    | Completed |
+| 106      | Sneha    | Bhopal | 1800   | UPI     | Pending   |
+| 107      | Karan    | Indore | 5500   | Card    | Completed |
+| 108      | Meena    | Pune   | 2200   | UPI     | Completed |
+| 109      | Ankit    | Bhopal | 900    | Cash    | Cancelled |
+| 110      | Pooja    | Indore | 3500   | UPI     | Completed |
+
+Create table:
+
+```sql
+CREATE TABLE IF NOT EXISTS day4_orders (
+    order_id INT PRIMARY KEY,
+    customer VARCHAR(50),
+    city VARCHAR(30),
+    amount DECIMAL(10,2),
+    payment VARCHAR(20),
+    status VARCHAR(20)
+);
+```
+
+Insert data:
+
+```sql
+INSERT IGNORE INTO day4_orders VALUES
+(101,'Amit','Indore',2500,'UPI','Completed'),
+(102,'Rahul','Pune',1500,'Cash','Pending'),
+(103,'Priya','Bhopal',4200,'UPI','Completed'),
+(104,'Neha','Indore',800,'Card','Cancelled'),
+(105,'Rohit','Mumbai',3200,'Cash','Completed'),
+(106,'Sneha','Bhopal',1800,'UPI','Pending'),
+(107,'Karan','Indore',5500,'Card','Completed'),
+(108,'Meena','Pune',2200,'UPI','Completed'),
+(109,'Ankit','Bhopal',900,'Cash','Cancelled'),
+(110,'Pooja','Indore',3500,'UPI','Completed');
+```
+
+### Q6. Filter orders from multiple cities
+
+Display the customer name, city and amount of orders satisfying all these conditions:
+
+* Customer belongs to Indore or Bhopal.
+
+* Order status is Completed.
+
+* Amount is greater than ₹2,000.
+
+* Sort by amount in descending order.
+
+Expected Output:
+
+| customer | city   | amount  |
+| -------- | ------ | ------- |
+| Karan    | Indore | 5500.00 |
+| Priya    | Bhopal | 4200.00 |
+| Pooja    | Indore | 3500.00 |
+| Amit     | Indore | 2500.00 |
+
+Hint: Use a membership condition for cities and combine it with the remaining filtering conditions.
+
+### Q7. Find customers using pattern matching
+
+Display the customer name, payment method and amount of orders satisfying these conditions:
+
+* Customer name ends with the letter `a`.
+
+* Payment method is UPI or Card.
+
+* Order status is not Cancelled.
+
+* Sort by amount in ascending order.
+
+Expected Output:
+
+| customer | payment | amount  |
+| -------- | ------- | ------- |
+| Sneha    | UPI     | 1800.00 |
+| Meena    | UPI     | 2200.00 |
+| Pooja    | UPI     | 3500.00 |
+| Priya    | UPI     | 4200.00 |
+
+Hint: Use pattern matching with a wildcard and combine it with the payment and status conditions.
+
+### Day 4 Practice Tracker
+
+### 0/7 Completed
+
+0%
+
+Q1. Second-largest element
+
+Q2. Rotate list by K positions
+
+Q3. Longest word
+
+Q4. First non-repeating character
+
+Q5. Student result function
+
+Q6. Multiple city filtering
+
+Q7. SQL pattern matching
+
+Keep practising. Focus on logic before syntax.
+
+Today's learning targets: List traversal, slicing, frequency counting, functions, return values, SQL `IN`, `LIKE` and multiple conditions.
+
+Challenge of the day: Solve Q1 and Q4 without nested loops.
+
+No solutions are included. Today's set is provided here in ChatGPT; email delivery has not been verified.

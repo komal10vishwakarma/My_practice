@@ -1,0 +1,237 @@
+
+
+## **Section A: Python**
+
+### **Q1. Merge two lists alternately (List)**
+
+Write a Python program to merge two lists by taking one element from each list alternately.
+
+If one list is longer than the other, append its remaining elements at the end.
+
+**Input:**
+
+```
+a = [10, 20, 30, 40, 50]b = [1, 2, 3]
+```
+
+**Expected Output:**
+
+```
+[10, 1, 20, 2, 30, 3, 40, 50]
+```
+
+**Hint:** Use indexes to access elements from both lists and handle the remaining elements separately.
+
+**Restriction:** Do not use `zip()`.
+
+### **Q2. Find the difference between adjacent elements (List)**
+
+Write a Python program to create a new list containing the absolute difference between every two consecutive elements of the original list.
+
+**Input:**
+
+nums = [10, 25, 15, 40, 30]
+
+**Expected Output:**
+
+```
+[15, 10, 25, 10]
+```
+
+**Explanation:**
+
+| Adjacent elements | Absolute difference |
+| ----------------- | ------------------- |
+| 10, 25            | 15                  |
+| 25, 15            | 10                  |
+| 15, 40            | 25                  |
+| 40, 30            | 10                  |
+
+**Hint:** Access the current element and the next element using their indexes.
+
+**Restriction:** Do not modify the original list.
+
+### **Q3. Capitalize the first letter of every word (String)**
+
+Write a Python program to convert the first character of every word into uppercase and the remaining characters into lowercase.
+
+**Input:**
+
+```
+pYTHON is A powerful LANGUAGE
+```
+
+**Expected Output:**
+
+```
+Python Is A Powerful Language
+```
+
+**Hint:** Separate the words and manipulate their first character and remaining characters individually.
+
+**Restriction:** Do not use `title()` or `capitalize()`.
+
+### **Q4. Compress consecutive characters (String)**
+
+Write a Python program to count consecutive occurrences of each character and create a compressed string.
+
+**Input:**
+
+```
+aaabbccccdaa
+```
+
+**Expected Output:**
+
+```
+a3b2c4d1a2
+```
+
+**Additional Test Case:**
+
+```
+Input:  aabbaa
+Output: a2b2a2
+```
+
+**Hint:** Maintain a counter and compare the current character with the previous character. Reset the counter whenever the character changes.
+
+**Note:** Count only consecutive occurrences, not the total frequency.
+
+### **Q5. Filter student records (Tuple)**
+
+You have a tuple containing student records. Each record contains a student's name, age and marks.
+
+Display the names and marks of students whose age is at least 18 and marks are at least 75. Store the selected records in a new tuple.
+
+**Input:**
+
+```
+students = (    ("Amit", 19, 85),    ("Rahul", 17, 90),    ("Priya", 20, 78),    ("Neha", 18, 65),    ("Karan", 21, 92))
+```
+
+**Expected Output:**
+
+```
+(    ("Amit", 85),    ("Priya", 78),    ("Karan", 92))
+```
+
+**Hint:** Unpack each student record, check both conditions and collect the required values.
+
+**Learning focus:** Nested tuples, tuple unpacking and immutability.
+
+## **Section B: MySQL**
+
+### **Database setup**
+
+**Table name:** `day6_products`
+
+| product_id | product_name | category    | price | quantity | discount |
+| ---------- | ------------ | ----------- | ----- | -------- | -------- |
+| 101        | Laptop       | Electronics | 45000 | 2        | 10       |
+| 102        | Mouse        | Electronics | 500   | 5        | NULL     |
+| 103        | Shirt        | Clothing    | 1200  | 3        | 15       |
+| 104        | Shoes        | Footwear    | 2500  | 2        | 20       |
+| 105        | Keyboard     | Electronics | 1500  | 4        | 10       |
+| 106        | Jeans        | Clothing    | 1800  | 2        | NULL     |
+| 107        | Sandals      | Footwear    | 800   | 3        | NULL     |
+| 108        | Watch        | Accessories | 3000  | 1        | 5        |
+| 109        | Bag          | Accessories | 1000  | 4        | NULL     |
+| 110        | Headphones   | Electronics | 2000  | 3        | 10       |
+
+**Create table:**
+
+```
+CREATE TABLE IF NOT EXISTS day6_products (
+    product_id INT PRIMARY KEY,
+    product_name VARCHAR(50),
+    category VARCHAR(30),
+    price DECIMAL(10,2),
+    quantity INT,
+    discount INT
+);
+```
+
+**Insert data:**
+
+```
+INSERT IGNORE INTO day6_products VALUES
+(101,'Laptop','Electronics',45000,2,10),
+(102,'Mouse','Electronics',500,5,NULL),
+(103,'Shirt','Clothing',1200,3,15),
+(104,'Shoes','Footwear',2500,2,20),
+(105,'Keyboard','Electronics',1500,4,10),
+(106,'Jeans','Clothing',1800,2,NULL),
+(107,'Sandals','Footwear',800,3,NULL),
+(108,'Watch','Accessories',3000,1,5),
+(109,'Bag','Accessories',1000,4,NULL),
+(110,'Headphones','Electronics',2000,3,10);
+```
+
+### **Q6. Find products without a discount**
+
+Display the product name, category and price of products satisfying the following conditions:
+
+- Discount value is NULL.
+- Price is greater than or equal to ₹800.
+- Sort by price in descending order.
+
+**Expected Output:**
+
+| product_name | category    | price   |
+| ------------ | ----------- | ------- |
+| Jeans        | Clothing    | 1800.00 |
+| Bag          | Accessories | 1000.00 |
+| Sandals      | Footwear    | 800.00  |
+
+**Hint:** Remember that NULL values cannot be checked using the normal equality operator.
+
+### **Q7. Calculate the final amount after discount**
+
+Display the product name, total amount, discount amount and final amount for Electronics products whose discount is not NULL.
+
+**Calculation rules:**
+
+- Total amount = Price × Quantity
+- Discount amount = Total amount × Discount percentage ÷ 100
+- Final amount = Total amount − Discount amount
+
+Sort the result by final amount in descending order. If final amounts are equal, sort by product name alphabetically.
+
+**Expected Output:**
+
+| product_name | total_amount | discount_amount | final_amount |
+| ------------ | ------------ | --------------- | ------------ |
+| Laptop       | 90000        | 9000            | 81000        |
+| Headphones   | 6000         | 600             | 5400         |
+| Keyboard     | 6000         | 600             | 5400         |
+
+**Hint:** Use arithmetic expressions in the SELECT clause and column aliases to name the calculated values.
+
+## **Day 6 Practice Tracker**
+
+## **0/7 Completed**
+
+0%
+
+Q1. Merge two lists alternately
+
+Q2. Adjacent element differences
+
+Q3. Capitalize every word
+
+Q4. Compress consecutive characters
+
+Q5. Filter student tuples
+
+Q6. Handle NULL values in MySQL
+
+Q7. Calculate final amount
+
+Focus on implementation without looking at solutions.
+
+**Today's learning targets:** Indexing, list traversal, string manipulation, consecutive character counting, tuple unpacking, NULL handling, SQL arithmetic expressions and aliases.
+
+**Challenge of the day:** Solve Q4 using a single loop without using `count()` or a dictionary.
+
+No solutions are included. I've avoided repeating the earlier questions visible in our conversation, although I couldn't verify the Day 3 and Day 5 sets. Today's questions are provided here; email delivery has not been verified.
