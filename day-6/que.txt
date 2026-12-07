@@ -155,17 +155,17 @@ CREATE TABLE IF NOT EXISTS day6_products (
 **Insert data:**
 
 ```
-INSERT IGNORE INTO day6_products VALUES
-(101,'Laptop','Electronics',45000,2,10),
-(102,'Mouse','Electronics',500,5,NULL),
-(103,'Shirt','Clothing',1200,3,15),
-(104,'Shoes','Footwear',2500,2,20),
-(105,'Keyboard','Electronics',1500,4,10),
-(106,'Jeans','Clothing',1800,2,NULL),
-(107,'Sandals','Footwear',800,3,NULL),
-(108,'Watch','Accessories',3000,1,5),
-(109,'Bag','Accessories',1000,4,NULL),
-(110,'Headphones','Electronics',2000,3,10);
+    INSERT IGNORE INTO day6_products VALUES
+    (101,'Laptop','Electronics',45000,2,10),
+    (102,'Mouse','Electronics',500,5,NULL),
+    (103,'Shirt','Clothing',1200,3,15),
+    (104,'Shoes','Footwear',2500,2,20),
+    (105,'Keyboard','Electronics',1500,4,10),
+    (106,'Jeans','Clothing',1800,2,NULL),
+    (107,'Sandals','Footwear',800,3,NULL),
+    (108,'Watch','Accessories',3000,1,5),
+    (109,'Bag','Accessories',1000,4,NULL),
+    (110,'Headphones','Electronics',2000,3,10);
 ```
 
 ### **Q6. Find products without a discount**

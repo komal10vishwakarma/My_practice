@@ -12,12 +12,16 @@
 
 # ```
 # Python Is A Powerful Language
-s=input("enter the string")
+s=input("enter the string").lower()
 t=s.split()
 g=[]
-for i in t:
-    for j in i:
-        
+i=0
+while i<len(t):
+    x=t[i]
+    finl=x[0].upper()+x[1:]
+    g.append(finl)
+    i=i+1
+print(" ".join(g))       
         
 
 

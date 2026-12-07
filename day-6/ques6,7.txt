@@ -1,0 +1,81 @@
+### **Database setup**
+
+**Table name:** `day6_products`
+
+| product_id | product_name | category    | price | quantity | discount |
+| ---------- | ------------ | ----------- | ----- | -------- | -------- |
+| 101        | Laptop       | Electronics | 45000 | 2        | 10       |
+| 102        | Mouse        | Electronics | 500   | 5        | NULL     |
+| 103        | Shirt        | Clothing    | 1200  | 3        | 15       |
+| 104        | Shoes        | Footwear    | 2500  | 2        | 20       |
+| 105        | Keyboard     | Electronics | 1500  | 4        | 10       |
+| 106        | Jeans        | Clothing    | 1800  | 2        | NULL     |
+| 107        | Sandals      | Footwear    | 800   | 3        | NULL     |
+| 108        | Watch        | Accessories | 3000  | 1        | 5        |
+| 109        | Bag          | Accessories | 1000  | 4        | NULL     |
+| 110        | Headphones   | Electronics | 2000  | 3        | 10       |
+
+**Create table:**
+
+```
+CREATE TABLE IF NOT EXISTS day6_products (
+    product_id INT PRIMARY KEY,
+    product_name VARCHAR(50),
+    category VARCHAR(30),
+    price DECIMAL(10,2),
+    quantity INT,
+    discount INT
+);
+```
+
+**Insert data:**
+
+```
+    INSERT IGNORE INTO day6_products VALUES
+    (101,'Laptop','Electronics',45000,2,10),
+    (102,'Mouse','Electronics',500,5,NULL),
+    (103,'Shirt','Clothing',1200,3,15),
+    (104,'Shoes','Footwear',2500,2,20),
+    (105,'Keyboard','Electronics',1500,4,10),
+    (106,'Jeans','Clothing',1800,2,NULL),
+    (107,'Sandals','Footwear',800,3,NULL),
+    (108,'Watch','Accessories',3000,1,5),
+    (109,'Bag','Accessories',1000,4,NULL),
+    (110,'Headphones','Electronics',2000,3,10);
+```
+
+### **Q6. Find products without a discount**
+
+Display the product name, category and price of products satisfying the following conditions:
+
+- Discount value is NULL.
+- Price is greater than or equal to ₹800.
+- Sort by price in descending order.
+
+
+select product_name ,category,price from day6_products where (discount is null and price>=800) order by price desc;
++--------------+-------------+---------+
+| product_name | category    | price   |
++--------------+-------------+---------+
+| Jeans        | Clothing    | 1800.00 |
+| Bag          | Accessories | 1000.00 |
+| Sandals      | Footwear    |  800.00 |
+
+### **Q7. Calculate the final amount after discount**
+
+Display the product name, total amount, discount amount and final amount for Electronics products whose discount is not NULL.
+
+**Calculation rules:**
+
+- Total amount = Price × Quantity
+- Discount amount = Total amount × Discount percentage ÷ 100
+- Final amount = Total amount − Discount amount
+
+Sort the result by final amount in descending order. If final amounts are equal, sort by product name alphabetically.
+ select product_name,price*quantity as total_amount,price*quantity*discount/100 as discount_amount,price*quantity-price*quantity*discount/100 as final_amount from day6_products where( discount is not null and category='electronics') order by final_amount desc, product_name asc ;
+
+ | product_name | total_amount | discount_amount | final_amount |
+| ------------ | ------------ | --------------- | ------------ |
+| Laptop       | 90000        | 9000            | 81000        |
+| Headphones   | 6000         | 600             | 5400         |
+| Keyboard     | 6000         | 600             | 5400         |
