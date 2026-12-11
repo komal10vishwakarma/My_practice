@@ -1,0 +1,415 @@
+
+
+### **Q2. Find all pairs with a given sum (List)**
+
+Find the indexes of all pairs of elements whose sum equals the target. Each pair must have indexes `i < j`.
+
+**Input:**
+
+```
+nums = [4, 7, 1, 9, 3]target = 10
+```
+
+**Expected Output:**
+
+```
+[(1, 4), (2, 3)]
+```
+
+**Explanation:**
+
+- 7 + 3 = 10
+- 1 + 9 = 10
+
+**Hint:** Compare each element with the elements appearing after it.
+
+### **Q3. Reverse the order of words (String)**
+
+Reverse the order of words in a sentence without reversing individual words.
+
+**Input:**
+
+```
+s = "Python is easy to learn"
+```
+
+**Expected Output:**
+
+```
+learn to easy is Python
+```
+
+**Hint:** Separate the words, reverse their order and combine them again.
+
+### **Q4. Find the sum of digits in a string (String)**
+
+Find all numerical digits in a string and calculate their sum individually.
+
+**Input:**
+
+```
+s = "abc12xyz45p6"
+```
+
+**Expected Output:**
+
+```
+Sum: 18
+```
+
+**Explanation:** 1 + 2 + 4 + 5 + 6 = 18
+
+**Hint:** Check whether each character is a digit before converting it into an integer.
+
+### **Q5. Square of odd numbers (List Comprehension)**
+
+Create a new list containing the squares of only odd numbers from the original list.
+
+**Input:**
+
+```
+nums = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+```
+
+**Expected Output:**
+
+```
+[1, 9, 25, 49, 81]
+```
+
+**Hint:** Combine a mathematical expression and a filtering condition.
+
+**Restriction:** Use only list comprehension.
+
+## **Section B: MySQL**
+
+### **Database setup**
+
+**Table name:** `day8_inventory`
+
+```
+CREATE TABLE IF NOT EXISTS day8_inventory (
+    product_id INT PRIMARY KEY,
+    product_name VARCHAR(50),
+    price DECIMAL(10,2),
+    quantity INT
+);
+
+INSERT IGNORE INTO day8_inventory VALUES
+(101, 'Rice', 60, 10),
+(102, 'Milk', 30, 0),
+(103, 'Bread', 40, 4),
+(104, 'Oil', 120, 8),
+(105, 'Sugar', 45, 2),
+(106, 'Tea', 150, 0);
+```
+
+| product_id | product_name | price | quantity |
+| ---------- | ------------ | ----- | -------- |
+| 101        | Rice         | 60    | 10       |
+| 102        | Milk         | 30    | 0        |
+| 103        | Bread        | 40    | 4        |
+| 104        | Oil          | 120   | 8        |
+| 105        | Sugar        | 45    | 2        |
+| 106        | Tea          | 150   | 0        |
+
+### **Q6. Categorize products according to stock**
+
+Display the product name, quantity and stock status according to the following conditions. Sort by product ID.
+
+| Quantity  | Stock status |
+| --------- | ------------ |
+| 0         | Out of Stock |
+| 1–4       | Low Stock    |
+| 5 or more | Available    |
+
+**Expected Output:**
+
+| product_name | quantity | stock_status |
+| ------------ | -------- | ------------ |
+| Rice         | 10       | Available    |
+| Milk         | 0        | Out of Stock |
+| Bread        | 4        | Low Stock    |
+| Oil          | 8        | Available    |
+| Sugar        | 2        | Low Stock    |
+| Tea          | 0        | Out of Stock |
+
+**Hint:** Think about conditional expressions in the SELECT clause.
+
+### **Q7. Generate an inventory summary**
+
+Consider only products whose quantity is greater than zero. Display the total number of available products, average price, minimum price, maximum price and total quantity.
+
+**Expected Output:**
+
+| Column         | Value  |
+| -------------- | ------ |
+| total_products | 4      |
+| average_price  | 66.25  |
+| minimum_price  | 40.00  |
+| maximum_price  | 120.00 |
+| total_quantity | 24     |
+
+**Hint:** Filter the records before applying aggregate functions.
+
+# **Day 9/30 – 6 December 2026**
+
+## **Section A: Python**
+
+### **Q1. Divide a list into chunks (List)**
+
+Divide a list into smaller lists of size `k`. If the remaining elements are fewer than `k`, store them in the last chunk.
+
+**Input:**
+
+```
+nums = [1, 2, 3, 4, 5, 6, 7, 8]k = 3
+```
+
+**Expected Output:**
+
+```
+[[1, 2, 3], [4, 5, 6], [7, 8]]
+```
+
+**Hint:** Use slicing and move the starting index by `k` positions.
+
+### **Q2. Merge two sorted lists (List)**
+
+You are given two lists that are already sorted in ascending order. Merge them into a single sorted list.
+
+**Input:**
+
+```
+a = [1, 4, 7, 10]b = [2, 3, 6, 8, 12]
+```
+
+**Expected Output:**
+
+```
+[1, 2, 3, 4, 6, 7, 8, 10, 12]
+```
+
+**Hint:** Use two pointers to compare the current elements of both lists.
+
+**Restriction:** Do not use `sort()` or `sorted()`.
+
+**Target Time Complexity:** O(n + m).
+
+### **Q3. Remove unnecessary spaces (String)**
+
+Remove leading and trailing spaces from a sentence and replace multiple spaces between words with a single space.
+
+**Input:**
+
+```
+s = "   Python   is    very   easy   "
+```
+
+**Expected Output:**
+
+```
+Python is very easy
+```
+
+**Hint:** Check consecutive spaces or separate the sentence into words before rebuilding it.
+
+### **Q4. Check whether one string is a rotation of another (String)**
+
+Check whether the second string can be obtained by rotating the first string.
+
+**Input:**
+
+```
+s1 = "ABCDE"s2 = "CDEAB"
+```
+
+**Expected Output:**
+
+```
+Rotation
+```
+
+**Additional Test Case:**
+
+```
+s1 = "ABCDE"s2 = "ACBDE"
+```
+
+**Expected Output:**
+
+```
+Not Rotation
+```
+
+Moving the first two characters to the end.
+
+**Hint:** Think about what happens when you concatenate a string with itself. Both strings must have equal lengths.
+
+### **Q5. Safe division calculator (Exception Handling)**
+
+Create a program that accepts two numbers from the user and performs division.
+
+Handle invalid numerical input and division by zero without crashing the program.
+
+**Test Case 1:**
+
+```
+Enter first number: 20
+Enter second number: 4
+```
+
+**Expected Output:**
+
+```
+Result: 5.0
+```
+
+**Test Case 2:**
+
+```
+Enter first number: 20
+Enter second number: 0
+```
+
+**Expected Output:**
+
+```
+Cannot divide by zero
+```
+
+**Test Case 3:**
+
+```
+Enter first number: abc
+Enter second number: 5
+```
+
+**Expected Output:**
+
+```
+Invalid input
+```
+
+**Hint:** Different types of runtime errors can be handled using separate exception blocks.
+
+**Restriction:** Use `try` and `except`.
+
+## **Section B: MySQL**
+
+### **Database setup**
+
+**Table name:** `day9_members`
+
+```
+CREATE TABLE IF NOT EXISTS day9_members (
+    member_id INT PRIMARY KEY,
+    member_name VARCHAR(50),
+    email VARCHAR(100),
+    joining_date DATE,
+    status VARCHAR(20)
+);
+
+INSERT IGNORE INTO day9_members VALUES
+(101,'Asha','asha@gmail.com','2026-12-01','Active'),
+(102,'Ravi','ravi@yahoo.com','2026-11-25','Active'),
+(103,'Neha','neha@gmail.com','2026-11-20','Inactive'),
+(104,'Kunal','kunal@outlook.com','2026-11-30','Active'),
+(105,'Meera','meera@gmail.com','2026-12-06','Active'),
+(106,'Dev','dev@yahoo.com','2026-12-03','Inactive');
+```
+
+| member_id | member_name | email              | joining_date | status   |
+| --------- | ----------- | ------------------ | ------------ | -------- |
+| 101       | Asha        | asha\@gmail.com    | 2026-12-01   | Active   |
+| 102       | Ravi        | ravi\@yahoo.com    | 2026-11-25   | Active   |
+| 103       | Neha        | neha\@gmail.com    | 2026-11-20   | Inactive |
+| 104       | Kunal       | kunal\@outlook.com | 2026-11-30   | Active   |
+| 105       | Meera       | meera\@gmail.com   | 2026-12-06   | Active   |
+| 106       | Dev         | dev\@yahoo.com     | 2026-12-03   | Inactive |
+
+### **Q6. Extract email domains**
+
+Display the names of active members in uppercase and extract the domain name from their email addresses. Sort by member ID.
+
+**Expected Output:**
+
+| member_name | email_domain |
+| ----------- | ------------ |
+| ASHA        | gmail.com    |
+| RAVI        | yahoo.com    |
+| KUNAL       | outlook.com  |
+| MEERA       | gmail.com    |
+
+**Hint:** Use SQL string functions to convert text into uppercase and extract everything after the `@` symbol.
+
+### **Q7. Calculate membership duration**
+
+Calculate the number of days between the joining date and `2026-12-06`.
+
+Display only active members who have been members for at least five days. Sort by membership duration in descending order.
+
+**Expected Output:**
+
+| member_name | joining_date | membership_days |
+| ----------- | ------------ | --------------- |
+| Ravi        | 2026-11-25   | 11              |
+| Kunal       | 2026-11-30   | 6               |
+| Asha        | 2026-12-01   | 5               |
+
+**Hint:** Use a MySQL date function that calculates the difference between two dates.
+
+## **Practice Tracker**
+
+# **0/14 Completed**
+
+0%
+
+**Day 8 — 0/7**
+
+Q1. Running sum
+
+Q2. Find pairs with target sum
+
+Q3. Reverse word order
+
+Q4. Sum of digits in string
+
+Q5. List comprehension
+
+Q6. Stock categorization
+
+Q7. Inventory summary
+
+**Day 9 — 0/7**
+
+Q1. Divide list into chunks
+
+Q2. Merge sorted lists
+
+Q3. Remove unnecessary spaces
+
+Q4. String rotation
+
+Q5. Exception handling
+
+Q6. Extract email domains
+
+Q7. Membership duration
+
+## **Important learning targets**
+
+| Python              | MySQL                 |
+| ------------------- | --------------------- |
+| Prefix sum          | CASE expressions      |
+| Two pointers        | Aggregate functions   |
+| List slicing        | String functions      |
+| String manipulation | Date functions        |
+| List comprehension  | Column aliases        |
+| Exception handling  | Conditional filtering |
+
+**Challenge:** Try to solve Day 8 Q2 using hashing and Day 9 Q2 using two pointers.
+
+Your next set is **Day 10 (7 December 2026)**, the final beginner-level day before intermediate practice begins.
+
+These questions are new compared with the previous sets visible in our conversation. No solutions are included, and these two sets have not been sent by email.
