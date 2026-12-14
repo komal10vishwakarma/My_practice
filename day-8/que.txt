@@ -1,86 +1,5 @@
 
 
-### **Q2. Find all pairs with a given sum (List)**
-
-Find the indexes of all pairs of elements whose sum equals the target. Each pair must have indexes `i < j`.
-
-**Input:**
-
-```
-nums = [4, 7, 1, 9, 3]target = 10
-```
-
-**Expected Output:**
-
-```
-[(1, 4), (2, 3)]
-```
-
-**Explanation:**
-
-- 7 + 3 = 10
-- 1 + 9 = 10
-
-**Hint:** Compare each element with the elements appearing after it.
-
-### **Q3. Reverse the order of words (String)**
-
-Reverse the order of words in a sentence without reversing individual words.
-
-**Input:**
-
-```
-s = "Python is easy to learn"
-```
-
-**Expected Output:**
-
-```
-learn to easy is Python
-```
-
-**Hint:** Separate the words, reverse their order and combine them again.
-
-### **Q4. Find the sum of digits in a string (String)**
-
-Find all numerical digits in a string and calculate their sum individually.
-
-**Input:**
-
-```
-s = "abc12xyz45p6"
-```
-
-**Expected Output:**
-
-```
-Sum: 18
-```
-
-**Explanation:** 1 + 2 + 4 + 5 + 6 = 18
-
-**Hint:** Check whether each character is a digit before converting it into an integer.
-
-### **Q5. Square of odd numbers (List Comprehension)**
-
-Create a new list containing the squares of only odd numbers from the original list.
-
-**Input:**
-
-```
-nums = [1, 2, 3, 4, 5, 6, 7, 8, 9]
-```
-
-**Expected Output:**
-
-```
-[1, 9, 25, 49, 81]
-```
-
-**Hint:** Combine a mathematical expression and a filtering condition.
-
-**Restriction:** Use only list comprehension.
-
 ## **Section B: MySQL**
 
 ### **Database setup**
@@ -123,6 +42,19 @@ Display the product name, quantity and stock status according to the following c
 | 1–4       | Low Stock    |
 | 5 or more | Available    |
 
+SELECT 
+    product_name,
+    quantity,
+    CASE 
+        WHEN quantity = 0 THEN 'Out of Stock'
+        WHEN quantity BETWEEN 1 AND 4 THEN 'Low Stock'
+        ELSE 'Available'
+    END AS stock_status
+FROM 
+    day8_inventory
+ORDER BY 
+    product_id;
+
 **Expected Output:**
 
 | product_name | quantity | stock_status |
@@ -140,6 +72,8 @@ Display the product name, quantity and stock status according to the following c
 
 Consider only products whose quantity is greater than zero. Display the total number of available products, average price, minimum price, maximum price and total quantity.
 
+select count(product_name) as total_products ,avg(price) as average_price,min(price) as minimum_price,max(price) as maximum_price,sum(quantity) as total_quantity from day8_inventory where quantity>0;
+
 **Expected Output:**
 
 | Column         | Value  |
@@ -149,6 +83,8 @@ Consider only products whose quantity is greater than zero. Display the total nu
 | minimum_price  | 40.00  |
 | maximum_price  | 120.00 |
 | total_quantity | 24     |
+
+
 
 **Hint:** Filter the records before applying aggregate functions.
 
