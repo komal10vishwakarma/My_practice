@@ -17,7 +17,7 @@
 
 l=list(map(int,input("enter the value here").split()))
 k=int(input("enter k ki value here"))
-m=[]
+
 n=[]
 # for i in range(len(l)):
 #     if i<k:
@@ -25,8 +25,16 @@ n=[]
 # print(m)
 
 i=0
+j=0
 while i<len(l):
-    j=0
+    m=[]
     while j<k:
+        m.append(l[j])
+        i=i+1
+        j=j+1
+    n.append(m)
+print(n)
+
+
         
 
