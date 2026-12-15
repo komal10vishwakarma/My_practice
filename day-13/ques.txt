@@ -1,0 +1,134 @@
+
+
+# **Day 13 – 10 December**
+
+## **Python**
+
+### **Q1. Maximum subarray sum**
+
+Find the contiguous subarray having the largest possible sum.
+
+**Input:**
+
+```
+nums = [-2, 1, -3, 4, -1, 2, 1, -5, 4]
+```
+
+**Output:**
+
+```
+Subarray: [4, -1, 2, 1]
+Maximum Sum: 6
+```
+
+**Hint:** Decide whether to extend the current subarray or start a new one.
+
+**Target:** O(n) — Kadane's algorithm.
+
+### **Q2. Intersection of sorted lists with duplicates**
+
+Find common elements between two sorted lists, including duplicates according to their minimum frequency.
+
+**Input:**
+
+```
+a = [1, 2, 2, 3, 5, 7]b = [2, 2, 4, 5, 6]
+```
+
+**Output:**
+
+```
+[2, 2, 5]
+```
+
+**Hint:** Use two pointers instead of sets.
+
+**Target:** O(n + m).
+
+### **Q3. Longest palindromic substring**
+
+Find the longest contiguous substring that is a palindrome. Return the first one in case of a tie.
+
+**Input:**
+
+```
+s = "babad"
+```
+
+**Output:**
+
+```
+bab
+```
+
+**Hint:** Expand around every possible palindrome centre.
+
+**Target:** O(n²).
+
+### **Q4. Remove adjacent duplicate characters**
+
+Repeatedly remove pairs of identical adjacent characters until no such pair remains.
+
+**Input:**
+
+```
+s = "abbaca"
+```
+
+**Output:**
+
+```
+ca
+```
+
+**Hint:** Compare each character with the top element of a stack.
+
+**Target:** O(n).
+
+### **Q5. Students participating in exactly one activity (Set)**
+
+Find students who participate in exactly one of the three activities.
+
+**Input:**
+
+```
+coding = {"Amit", "Rahul", "Priya"}sports = {"Rahul", "Neha", "Karan"}music = {"Priya", "Neha", "Meera"}
+```
+
+**Output:**
+
+```
+{"Amit", "Karan", "Meera"}
+```
+
+**Hint:** Use set difference and union operations.
+
+## **MySQL**
+
+### **Q6. Order status summary**
+
+Display each order status, number of orders and total quantity. Sort by order count descending.
+
+**Expected output:**
+
+| status    | total_orders | total_quantity |
+| --------- | ------------ | -------------- |
+| Completed | 9            | 29             |
+| Pending   | 3            | 7              |
+| Cancelled | 2            | 2              |
+
+**Hint:** Group records according to their status.
+
+### **Q7. Find frequent customers**
+
+Display customer IDs having at least two completed orders and total completed quantity of at least five. Sort by total quantity descending.
+
+**Expected output:**
+
+| customer_id | total_orders | total_quantity |
+| ----------- | ------------ | -------------- |
+| 1           | 3            | 13             |
+| 3           | 2            | 9              |
+
+**Hint:** Combine WHERE, GROUP BY and HAVING.
+

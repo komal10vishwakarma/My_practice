@@ -1,0 +1,125 @@
+# **Day 14 – 11 December**
+
+## **Python**
+
+### **Q1. Sort an array of 0s, 1s and 2s**
+
+Sort the list in place without using built-in sorting functions.
+
+**Input:**
+
+```
+nums = [2, 0, 2, 1, 1, 0]
+```
+
+**Output:**
+
+```
+[0, 0, 1, 1, 2, 2]
+```
+
+**Hint:** Maintain three pointers representing the boundaries of the three groups.
+
+**Target:** O(n) time, O(1) auxiliary space — Dutch National Flag algorithm.
+
+### **Q2. Find equilibrium index**
+
+Find the first index where the sum of elements on its left equals the sum of elements on its right. Return `-1` if no such index exists.
+
+**Input:**
+
+```
+nums = [1, 7, 3, 6, 5, 6]
+```
+
+**Output:**
+
+```
+Equilibrium Index: 3
+Left Sum: 11
+Right Sum: 11
+```
+
+**Hint:** Maintain the total sum and a running left sum.
+
+**Target:** O(n).
+
+### **Q3. Check isomorphic strings**
+
+Check whether characters in one string can be consistently mapped to unique characters in another string.
+
+| Input              | Expected output |
+| ------------------ | --------------- |
+| `"egg", "add"`     | Isomorphic      |
+| `"foo", "bar"`     | Not Isomorphic  |
+| `"paper", "title"` | Isomorphic      |
+| `"ab", "aa"`       | Not Isomorphic  |
+
+**Hint:** Maintain character mappings in both directions.
+
+### **Q4. Decode a compressed string**
+
+Reconstruct a string where each character is followed by a positive repetition count. Handle multidigit counts.
+
+**Input:**
+
+```
+s = "a3b2c4"
+```
+
+**Output:**
+
+```
+aaabbcccc
+```
+
+**Hint:** Collect consecutive digits before converting them into an integer.
+
+### **Q5. Flatten a nested list (Recursion)**
+
+Create a recursive function to convert a deeply nested list into a flat list.
+
+**Input:**
+
+```
+nums = [1, [2, [3, 4]], 5, [6, 7]]
+```
+
+**Output:**
+
+```
+[1, 2, 3, 4, 5, 6, 7]
+```
+
+**Hint:** Call the same function whenever an element is itself a list.
+
+## **MySQL**
+
+### **Q6. Display pending order details**
+
+Display order ID, customer name, product name and quantity for pending orders. Sort by order ID.
+
+**Expected output:**
+
+| order_id | customer | product  | quantity |
+| -------- | -------- | -------- | -------- |
+| 4        | Priya    | Bottle   | 3        |
+| 9        | Karan    | Bag      | 1        |
+| 14       | Karan    | Notebook | 3        |
+
+**Hint:** Join all three tables using their related IDs.
+
+### **Q7. High-revenue categories**
+
+Display product categories whose completed sales revenue exceeds ₹2,000. Sort by revenue descending.
+
+Revenue = Price × Quantity
+
+**Expected output:**
+
+| category    | revenue |
+| ----------- | ------- |
+| Electronics | 5500.00 |
+| Accessories | 3000.00 |
+
+**Hint:** Combine JOIN, SUM, GROUP BY and HAVING.

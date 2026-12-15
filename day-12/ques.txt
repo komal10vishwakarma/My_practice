@@ -1,0 +1,257 @@
+
+
+
+# **Day 12 – 9 December**
+
+## **Python**
+
+### **Q1. Product of array except self**
+
+Create a list in which each element is the product of all other elements. Do not use division or nested loops.
+
+**Input:**
+
+```
+nums = [1, 2, 3, 4]
+```
+
+**Output:**
+
+```
+[24, 12, 8, 6]
+```
+
+**Hint:** Use prefix and suffix products.
+
+**Target:** O(n).
+
+### **Q2. Maximum profit from stock prices**
+
+Find the maximum profit possible by buying once and selling once on a later day. Return zero if no profit is possible.
+
+**Input:**
+
+```
+prices = [7, 1, 5, 3, 6, 4]
+```
+
+**Output:**
+
+```
+Buying Price: 1
+Selling Price: 6
+Maximum Profit: 5
+```
+
+**Hint:** Maintain the minimum price encountered so far.
+
+**Target:** O(n).
+
+### **Q3. Longest substring without repeating characters**
+
+Find the longest contiguous substring containing no duplicate characters. Return the first longest substring in case of a tie.
+
+**Input:**
+
+```
+s = "abcabcbb"
+```
+
+**Output:**
+
+```
+Substring: abc
+Length: 3
+```
+
+**Hint:** Use a variable-size sliding window and a set.
+
+**Target:** O(n).
+
+### **Q4. Group anagrams**
+
+Group words containing the same characters with the same frequencies.
+
+**Input:**
+
+```
+words = ["eat", "tea", "tan", "ate", "nat", "bat"]
+```
+
+**Output:**
+
+```
+[    ["eat", "tea", "ate"],    ["tan", "nat"],    ["bat"]]
+```
+
+**Hint:** Generate a common dictionary key for anagrams.
+
+### **Q5. Analyze a text file (File Handling)**
+
+Create a file named `data.txt`.
+
+**File content:**
+
+```
+Python is easy
+Python is powerful
+SQL is useful
+```
+
+Calculate total lines, words, characters excluding newline characters, unique words and the most frequent word. Ignore case differences in word frequencies.
+
+**Output:**
+
+```
+Total Lines: 3
+Total Words: 9
+Total Characters: 45
+Unique Words: 6
+Most Frequent Word: is
+Frequency: 3
+```
+
+**Hint:** Read the file line by line and maintain a frequency dictionary.
+
+**Requirement:** Handle `FileNotFoundError`.
+
+## **MySQL**
+
+### **Database setup**
+
+```
+CREATE TABLE IF NOT EXISTS day12_departments (
+    dept_id INT PRIMARY KEY,
+    dept_name VARCHAR(30),
+    location VARCHAR(30)
+);
+
+CREATE TABLE IF NOT EXISTS day12_employees (
+    emp_id INT PRIMARY KEY,
+    emp_name VARCHAR(50),
+    salary DECIMAL(10,2),
+    dept_id INT,
+    status VARCHAR(20),
+    FOREIGN KEY (dept_id)
+        REFERENCES day12_departments(dept_id)
+);
+
+INSERT IGNORE INTO day12_departments VALUES
+(1,'HR','Indore'),
+(2,'IT','Pune'),
+(3,'Finance','Mumbai'),
+(4,'Sales','Indore'),
+(5,'Research','Bangalore');
+
+INSERT IGNORE INTO day12_employees VALUES
+(101,'Amit',35000,1,'Active'),
+(102,'Rahul',60000,2,'Active'),
+(103,'Priya',55000,2,'Active'),
+(104,'Neha',70000,3,'Active'),
+(105,'Rohit',40000,3,'Inactive'),
+(106,'Sneha',45000,4,'Active'),
+(107,'Karan',50000,4,'Active'),
+(108,'Pooja',30000,1,'Active'),
+(109,'Vijay',80000,2,'Active'),
+(110,'Meena',65000,3,'Active'),
+(111,'Arjun',25000,NULL,'Active');
+```
+
+### **Q6. Employee department details**
+
+Display active employees earning more than ₹45,000 with their department names and locations. Include only employees assigned to a department. Sort by salary descending.
+
+**Expected output:**
+
+| employee | department | location | salary |
+| -------- | ---------- | -------- | ------ |
+| Vijay    | IT         | Pune     | 80000  |
+| Neha     | Finance    | Mumbai   | 70000  |
+| Meena    | Finance    | Mumbai   | 65000  |
+| Rahul    | IT         | Pune     | 60000  |
+| Priya    | IT         | Pune     | 55000  |
+| Karan    | Sales      | Indore   | 50000  |
+
+**Hint:** Join both tables using their common department ID.
+
+### **Q7. Department-wise salary report**
+
+Display every department with its active employee count, total salary and average salary. Include departments without active employees, using zero for numerical values. Sort by total salary descending.
+
+**Expected output:**
+
+| department | employees | total_salary | avg_salary |
+| ---------- | --------- | ------------ | ---------- |
+| IT         | 3         | 195000       | 65000      |
+| Finance    | 2         | 135000       | 67500      |
+| Sales      | 2         | 95000        | 47500      |
+| HR         | 2         | 65000        | 32500      |
+| Research   | 0         | 0            | 0          |
+
+**Hint:** Preserve all departments using an outer join and handle NULL values.
+
+# **Common MySQL database for Day 13–17**
+
+Execute this setup once. All ten SQL questions from the next five days use these three tables.
+
+```
+USE coding_challenge;
+
+CREATE TABLE IF NOT EXISTS customers (
+    customer_id INT PRIMARY KEY,
+    customer_name VARCHAR(50),
+    city VARCHAR(30)
+);
+
+CREATE TABLE IF NOT EXISTS products (
+    product_id INT PRIMARY KEY,
+    product_name VARCHAR(50),
+    category VARCHAR(30),
+    price DECIMAL(10,2)
+);
+
+CREATE TABLE IF NOT EXISTS orders (
+    order_id INT PRIMARY KEY,
+    customer_id INT,
+    product_id INT,
+    quantity INT,
+    status VARCHAR(20),
+    order_date DATE,
+    FOREIGN KEY (customer_id)
+        REFERENCES customers(customer_id),
+    FOREIGN KEY (product_id)
+        REFERENCES products(product_id)
+);
+
+INSERT IGNORE INTO customers VALUES
+(1,'Amit','Indore'),
+(2,'Priya','Bhopal'),
+(3,'Rahul','Indore'),
+(4,'Neha','Pune'),
+(5,'Karan','Bhopal'),
+(6,'Meera','Pune');
+
+INSERT IGNORE INTO products VALUES
+(101,'Keyboard','Electronics',1000),
+(102,'Mouse','Electronics',500),
+(103,'Bag','Accessories',800),
+(104,'Bottle','Accessories',300),
+(105,'Notebook','Stationery',100),
+(106,'Pen','Stationery',50);
+
+INSERT IGNORE INTO orders VALUES
+(1,1,101,2,'Completed','2026-12-01'),
+(2,1,102,1,'Completed','2026-12-02'),
+(3,2,103,2,'Completed','2026-12-02'),
+(4,2,104,3,'Pending','2026-12-03'),
+(5,3,102,4,'Completed','2026-12-03'),
+(6,3,105,5,'Completed','2026-12-04'),
+(7,4,101,1,'Cancelled','2026-12-04'),
+(8,4,104,2,'Completed','2026-12-05'),
+(9,5,103,1,'Pending','2026-12-05'),
+(10,1,105,10,'Completed','2026-12-06'),
+(11,2,102,2,'Completed','2026-12-06'),
+(12,4,103,1,'Completed','2026-12-07'),
+(13,3,104,1,'Cancelled','2026-12-07'),
+(14,5,105,3,'Pending','2026-12-08');
+```

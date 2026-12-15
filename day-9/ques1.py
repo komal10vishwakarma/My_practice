@@ -19,21 +19,20 @@ l=list(map(int,input("enter the value here").split()))
 k=int(input("enter k ki value here"))
 
 n=[]
-# for i in range(len(l)):
-#     if i<k:
-#         m.append(l[i])
-# print(m)
-
 i=0
 j=0
 while i<len(l):
-    m=[]
-    while j<k:
-        m.append(l[j])
-        i=i+1
-        j=j+1
-    n.append(m)
+    j=min(i+k,len(l))
+    n.append(l[i:j])
+    i=j
 print(n)
+    
+
+
+
+
+
+
 
 
         

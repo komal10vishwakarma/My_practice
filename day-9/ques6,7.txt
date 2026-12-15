@@ -1,0 +1,70 @@
+## **Section B: MySQL**
+
+### **Database setup**
+
+**Table name:** `day9_members`
+
+```
+CREATE TABLE IF NOT EXISTS day9_members (
+    member_id INT PRIMARY KEY,
+    member_name VARCHAR(50),
+    email VARCHAR(100),
+    joining_date DATE,
+    status VARCHAR(20)
+);
+
+INSERT IGNORE INTO day9_members VALUES
+(101,'Asha','asha@gmail.com','2026-12-01','Active'),
+(102,'Ravi','ravi@yahoo.com','2026-11-25','Active'),
+(103,'Neha','neha@gmail.com','2026-11-20','Inactive'),
+(104,'Kunal','kunal@outlook.com','2026-11-30','Active'),
+(105,'Meera','meera@gmail.com','2026-12-06','Active'),
+(106,'Dev','dev@yahoo.com','2026-12-03','Inactive');
+```
+
+| member_id | member_name | email              | joining_date | status   |
+| --------- | ----------- | ------------------ | ------------ | -------- |
+| 101       | Asha        | asha\@gmail.com    | 2026-12-01   | Active   |
+| 102       | Ravi        | ravi\@yahoo.com    | 2026-11-25   | Active   |
+| 103       | Neha        | neha\@gmail.com    | 2026-11-20   | Inactive |
+| 104       | Kunal       | kunal\@outlook.com | 2026-11-30   | Active   |
+| 105       | Meera       | meera\@gmail.com   | 2026-12-06   | Active   |
+| 106       | Dev         | dev\@yahoo.com     | 2026-12-03   | Inactive |
+
+### **Q6. Extract email domains**
+
+Display the names of active members in uppercase and extract the domain name from their email addresses. Sort by member ID.
+
+
+select member_name,SUBSTRING_INDEX(email, '@', -1) from day9_members  where status="active" ;
+**Expected Output:**
+
+| member_name | email_domain |   
+| ----------- | ------------ |
+| ASHA        | gmail.com    |
+| RAVI        | yahoo.com    |
+| KUNAL       | outlook.com  |
+| MEERA       | gmail.com    |
+
+**Hint:** Use SQL string functions to convert text into uppercase and extract everything after the `@` symbol.
+
+### **Q7. Calculate membership duration**
+
+Calculate the number of days between the joining date and `2026-12-06`.
+
+Display only active members who have been members for at least five days. Sort by membership duration in descending order.
+select member_name ,joining_date ,DATEDIFF('2026-12-06', joining_date) AS membership_days  from day9_members where status="active" and DATEDIFF('2026-12-06', joining_date)>=5 order by DATEDIFF('2026-12-06', joining_date) desc;
+
+**Expected Output:**
+
+| member_name | joining_date | membership_days |
+| ----------- | ------------ | --------------- |
+| Ravi        | 2026-11-25   | 11              |
+| Kunal       | 2026-11-30   | 6               |
+| Asha        | 2026-12-01   | 5               |
+
+**Hint:** Use a MySQL date function that calculates the difference between two dates.
+
+
+
+
