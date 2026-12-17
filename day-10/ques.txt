@@ -1,27 +1,4 @@
 
-# **Day 10 – 7 December**
-
-## **Python**
-
-### **Q1. Find leader elements**
-
-An element is a leader if it is greater than every element to its right. The last element is always a leader.
-
-**Input:**
-
-```
-nums = [16, 17, 4, 3, 5, 2]
-```
-
-**Output:**
-
-```
-[17, 5, 2]
-```
-
-**Hint:** Traverse from right to left while maintaining the maximum element.
-
-**Target:** O(n).
 
 ### **Q2. Longest increasing contiguous sequence**
 
